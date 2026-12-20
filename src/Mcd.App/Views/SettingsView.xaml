@@ -1,0 +1,94 @@
+<UserControl x:Class="Mcd.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Mcd.App.Infrastructure">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="36,30,36,30" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="{l:T ui.settings.settings}" Style="{StaticResource H1}" Margin="0,0,0,20"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{l:T ui.settings.language}" Style="{StaticResource H2}"/>
+                    <WrapPanel Margin="0,12,0,0">
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Lang" Content="English" Margin="0,0,6,6"
+                                     IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=en}"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Lang" Content="Español" Margin="0,0,6,6"
+                                     IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=es}"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Lang" Content="Français" Margin="0,0,6,6"
+                                     IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=fr}"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Lang" Content="Русский" Margin="0,0,6,6"
+                                     IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=ru}"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Lang" Content="简体中文" Margin="0,0,6,6"
+                                     IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=zh-CN}"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Lang" Content="繁體中文" Margin="0,0,6,6"
+                                     IsChecked="{Binding Language, Converter={StaticResource Equals}, ConverterParameter=zh-TW}"/>
+                    </WrapPanel>
+                    <TextBlock Text="{l:T ui.settings.language_note}" Style="{StaticResource Caption}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{l:T ui.settings.appearance}" Style="{StaticResource H2}"/>
+                    <WrapPanel Margin="0,12,0,0">
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Theme" Content="{l:T ui.settings.soft_light}"
+                                     IsChecked="{Binding Theme, Converter={StaticResource Equals}, ConverterParameter=Soft}"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="Theme" Content="{l:T ui.settings.dark}"
+                                     IsChecked="{Binding Theme, Converter={StaticResource Equals}, ConverterParameter=Dark}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <CheckBox IsChecked="{Binding ConfirmActions}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T ui.settings.ask_before_changing_files}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,0"
+                                   Text="{l:T ui.settings.show_a_confirmation_before_disabling}"/>
+                    </StackPanel>
+                </CheckBox>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{l:T ui.settings.scan_cache}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{Binding CacheText}" Style="{StaticResource Muted}" Margin="0,4,0,10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{l:T ui.settings.clear_cache}" Command="{Binding ClearCacheCommand}"/>
+                        <Button Content="{l:T ui.settings.open_data_folder}" Command="{Binding OpenDataCommand}" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding DataFolder}" Style="{StaticResource Caption}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T ui.settings.about}" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0">
+                        <Run Text="{l:T ui.app_name}"/> <Run Text="{Binding Version, Mode=OneWay}"/>
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0"
+                               Text="{l:T ui.settings.privacy}"/>
+                    <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0"
+                               Text="{l:T ui.settings.not_affiliated_with_electronic_arts}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Text="{l:T ui.settings.credits_title}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{l:T ui.settings.credit}" Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="20"/>
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap">
+                        <Hyperlink Command="{Binding OpenOriginalCommand}" ToolTip="{Binding OriginalUrlText}"
+                                   Foreground="{DynamicResource AccentBrush}">
+                            <Run Text="{l:T ui.settings.original_link}"/>
+                        </Hyperlink>
+                    </TextBlock>
+                    <!-- Original copyright notice, kept exactly as it appears in Mod Conflict Detector 2.2. -->
+                    <TextBlock Text="ModConflictDetector Copyright (C) 2018 DmitryTkachev" Style="{StaticResource Caption}"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

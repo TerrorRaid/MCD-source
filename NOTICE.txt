@@ -1,0 +1,18 @@
+Sims 4 Mod Conflict Detector 3
+==============================
+
+This project continues Mod Conflict Detector 2.x by Dmitry Malfatto
+(Mod The Sims user "DmitryMalfatto").
+
+Original project:
+https://modthesims.info/d/561550/mod-conflict-detector-update-03-03-2018.html
+
+Original copyright notice, as shown in Mod Conflict Detector 2.2.300:
+
+    ModConflictDetector Copyright (C) 2018 DmitryTkachev
+
+Mod Conflict Detector 2.x was published without a separate license text.
+
+Not affiliated with or endorsed by Electronic Arts Inc. The Sims is a trademark of
+Electronic Arts Inc. Game content and materials are copyright Electronic Arts Inc.
+and its licensors.

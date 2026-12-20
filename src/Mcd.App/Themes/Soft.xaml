@@ -1,0 +1,34 @@
+<!-- Soft: a muted light theme, deliberately not bright white. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="ShadowColor">#33202838</Color>
+
+    <SolidColorBrush x:Key="WindowBg" Color="#E6E8EC"/>
+    <SolidColorBrush x:Key="SidebarBg" Color="#DCDFE5"/>
+    <SolidColorBrush x:Key="SurfaceBg" Color="#F1F2F4"/>
+    <SolidColorBrush x:Key="SurfaceAltBg" Color="#E9EBEF"/>
+    <SolidColorBrush x:Key="InputBg" Color="#F7F7F9"/>
+    <SolidColorBrush x:Key="HoverBg" Color="#D3D7DF"/>
+    <SolidColorBrush x:Key="SelectedBg" Color="#D5DAF7"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#CDD1D8"/>
+
+    <SolidColorBrush x:Key="TextBrush" Color="#1E2330"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#5A6170"/>
+    <SolidColorBrush x:Key="FaintBrush" Color="#8A909C"/>
+
+    <SolidColorBrush x:Key="AccentBrush" Color="#5563DE"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#4553CC"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#D9DDF8"/>
+
+    <SolidColorBrush x:Key="HighBrush" Color="#C8423D"/>
+    <SolidColorBrush x:Key="HighSoftBrush" Color="#F1D9D7"/>
+    <SolidColorBrush x:Key="MediumBrush" Color="#B8700F"/>
+    <SolidColorBrush x:Key="MediumSoftBrush" Color="#F2E3CC"/>
+    <SolidColorBrush x:Key="LowBrush" Color="#2E79A8"/>
+    <SolidColorBrush x:Key="LowSoftBrush" Color="#D6E6F0"/>
+    <SolidColorBrush x:Key="InfoBrush" Color="#646B78"/>
+    <SolidColorBrush x:Key="InfoSoftBrush" Color="#DEE0E5"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#2F8A5C"/>
+    <SolidColorBrush x:Key="OkSoftBrush" Color="#D5EADF"/>
+</ResourceDictionary>

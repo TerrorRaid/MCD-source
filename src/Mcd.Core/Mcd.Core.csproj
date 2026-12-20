@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>Mcd.Core</RootNamespace>
+    <AssemblyName>Mcd.Core</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mcd.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Translations: one JSON file per language, embedded as "lang.<code>.json". -->
+    <EmbeddedResource Include="Localization\Languages\*.json" LogicalName="lang.%(Filename).json" />
+  </ItemGroup>
+
+</Project>

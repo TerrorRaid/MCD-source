@@ -1,0 +1,102 @@
+<UserControl x:Class="Mcd.App.Views.ScanView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Mcd.App.Infrastructure">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,30,36,30" MaxWidth="860" HorizontalAlignment="Left">
+            <TextBlock Text="{l:T ui.scan.scan_your_mods}" Style="{StaticResource H1}"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,22" FontSize="13.5"
+                       Text="{l:T ui.scan.finds_mods_that_conflict_with}"/>
+
+            <!-- Getting started (no Mods folder yet) -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14" Background="{DynamicResource AccentSoftBrush}"
+                    BorderBrush="{DynamicResource AccentBrush}"
+                    Visibility="{Binding HasModsFolder, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+                <DockPanel>
+                    <StackPanel>
+                        <TextBlock Text="{l:T ui.scan.no_mods_folder_found}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
+                                   Text="{l:T ui.scan.the_game_creates_documents_electronic}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Mods folder -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{l:T ui.scan.mods_folder}" Style="{StaticResource H2}"/>
+                    <DockPanel Margin="0,10,0,0">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Command="{Binding OpenModsCommand}"
+                                ToolTip="{l:T ui.scan.open_in_file_explorer}" Margin="6,0,0,0">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE8DA;"/>
+                        </Button>
+                        <Button DockPanel.Dock="Right" Content="{l:T ui.scan.browse}" Command="{Binding BrowseModsCommand}" Margin="8,0,0,0"/>
+                        <TextBox Text="{Binding ModsFolder, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                    <TextBlock Text="{Binding ModsStatus}" Style="{StaticResource Caption}" Margin="2,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Game files -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <CheckBox IsChecked="{Binding IncludeGame}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T ui.scan.compare_with_game_files}" Style="{StaticResource H2}"/>
+                            <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,0"
+                                       Text="{l:T ui.scan.shows_which_mods_replace_content}"/>
+                        </StackPanel>
+                    </CheckBox>
+                    <StackPanel Margin="27,12,0,0" IsEnabled="{Binding IncludeGame}">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{l:T ui.scan.browse}" Command="{Binding BrowseGameCommand}" Margin="8,0,0,0"/>
+                            <TextBox Text="{Binding GameFolder, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding GameStatus}" Style="{StaticResource Caption}" Margin="2,6,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Options -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <CheckBox IsChecked="{Binding FindDuplicates}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T ui.scan.look_for_duplicate_files}" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,0"
+                                   Text="{l:T ui.scan.finds_byte_for_byte_copies}"/>
+                    </StackPanel>
+                </CheckBox>
+            </Border>
+
+            <!-- Start -->
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource AccentButton}" Command="{Binding StartCommand}" Padding="26,11" FontSize="14">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="15" Margin="0,0,10,0"/>
+                        <TextBlock Text="{l:T ui.scan.start_scan}"/>
+                    </StackPanel>
+                </Button>
+                <Button Content="{l:T ui.scan.find_folders_again}" Command="{Binding DetectCommand}" Margin="10,0,0,0"/>
+            </StackPanel>
+            <TextBlock Text="{Binding StageText}" Style="{StaticResource Caption}" Margin="2,10,0,0"
+                       Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}, ConverterParameter=invert}"/>
+
+            <!-- Progress -->
+            <Border Style="{StaticResource Card}" Margin="0,18,0,0"
+                    Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{l:T ui.scan.cancel}" Command="{Binding CancelCommand}"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StageText}" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{Binding ProgressText}" Style="{StaticResource Caption}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ProgressBar Margin="0,14,0,8" Maximum="1" Value="{Binding Progress, Mode=OneWay}"
+                                 IsIndeterminate="{Binding Indeterminate}"/>
+                    <TextBlock Text="{Binding CurrentItem}" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

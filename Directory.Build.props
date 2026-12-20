@@ -1,0 +1,7 @@
+<Project>
+  <!-- One version number for the app, the engine and the command-line tool.
+       Change it here for each release; the sidebar and Settings > About show it. -->
+  <PropertyGroup>
+    <Version>3.4.0</Version>
+  </PropertyGroup>
+</Project>

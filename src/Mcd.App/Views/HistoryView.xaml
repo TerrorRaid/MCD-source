@@ -1,0 +1,42 @@
+<UserControl x:Class="Mcd.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Mcd.App.Infrastructure">
+    <DockPanel Margin="28,24,28,20">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+            <Button DockPanel.Dock="Right" Content="{l:T ui.history.open_quarantine_folder}" Command="{Binding OpenQuarantineCommand}" VerticalAlignment="Top"/>
+            <StackPanel>
+                <TextBlock Text="{l:T ui.history.history}" Style="{StaticResource H1}"/>
+                <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
+                           Text="{l:T ui.history.everything_the_app_has_done}"/>
+            </StackPanel>
+        </DockPanel>
+
+        <Grid>
+            <TextBlock Text="{l:T ui.history.nothing_yet_actions_you_take}"
+                       Style="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{Binding HasItems, Converter={StaticResource BoolToVis}, ConverterParameter=invert}"/>
+            <ListBox Style="{StaticResource CleanList}" ItemContainerStyle="{StaticResource CardItem}" ItemsSource="{Binding Items}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{l:T ui.history.put_back}" Command="{Binding UndoCommand}" VerticalAlignment="Center"
+                                    Visibility="{Binding CanUndo, Converter={StaticResource BoolToVis}}"/>
+                            <TextBlock DockPanel.Dock="Right" Text="{l:T ui.history.put_back_done}" Style="{StaticResource Caption}" VerticalAlignment="Center"
+                                       Visibility="{Binding Undone, Converter={StaticResource BoolToVis}}"/>
+                            <StackPanel>
+                                <TextBlock>
+                                    <Run Text="{Binding What, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="  "/><Run Text="{Binding FileName, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource Caption}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding To}">
+                                    <Run Text="{Binding When, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding From, Mode=OneWay}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </DockPanel>
+</UserControl>

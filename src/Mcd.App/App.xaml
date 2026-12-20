@@ -1,0 +1,46 @@
+<Application x:Class="Mcd.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Mcd.App.ViewModels"
+             xmlns:views="clr-namespace:Mcd.App.Views"
+             xmlns:infra="clr-namespace:Mcd.App.Infrastructure"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Index 0 is the color theme; ThemeManager swaps it at runtime. -->
+                <ResourceDictionary Source="Themes/Dark.xaml"/>
+                <ResourceDictionary Source="Themes/Controls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <infra:EqualsConverter x:Key="Equals"/>
+            <infra:BoolToVisibility x:Key="BoolToVis"/>
+            <infra:HasValueToVisibility x:Key="HasValueToVis"/>
+
+            <DataTemplate DataType="{x:Type vm:ScanViewModel}">
+                <views:ScanView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CheckViewModel}">
+                <views:CheckView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:PackageViewModel}">
+                <views:PackageView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ResultsViewModel}">
+                <views:ResultsView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:FilesViewModel}">
+                <views:FilesView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+                <views:HistoryView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:FiftyFiftyViewModel}">
+                <views:FiftyFiftyView/>
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                <views:SettingsView/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

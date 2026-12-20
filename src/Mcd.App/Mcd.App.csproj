@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Mcd.App</RootNamespace>
+    <AssemblyName>ModConflictDetector</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\mcd.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Sims 4 Mod Conflict Detector</Product>
+    <Description>Finds conflicting, duplicate and broken Sims 4 mods.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\mcd.png" />
+    <Resource Include="Assets\mcd.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mcd.Core\Mcd.Core.csproj" />
+  </ItemGroup>
+
+</Project>
